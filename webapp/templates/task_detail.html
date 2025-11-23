@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.summary }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ task.summary }}</h5>
+            <p class="card-text">{{ task.description }}</p>
+            <p class="card-text">
+                {% for type in task.types.all %}
+                    {{ type }}{% if forloop.last %}.{% else %},{% endif %}
+                {% empty %}
+                    <p>Нет типов.</p>
+                {% endfor %}
+            </p>
+        </div>
+    </div>
+
+    <h4 class="my-4">Статусы</h4>
+    <div class="row">
+        {% for status in task.statuses.all %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ status.name }}</h5>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Статусов нет.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

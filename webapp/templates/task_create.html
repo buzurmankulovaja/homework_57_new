@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Создание задачи{% endblock %}
+
+{% block content %}
+<h1>Создание задачи</h1>
+
+<form method="POST" action="">
+    {% include 'partial/task_form.html' with button_name='Создать' %}
+</form>
+{% endblock %}

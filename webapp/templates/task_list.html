@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Задачи{% endblock %}
+
+{% block content %}
+    <h1> Задачи </h1>
+
+    <div class="row row-cols-2 row-cols-md-2">
+        {% for task in tasks %}
+            <div class="col">
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ task.summary }}</h5>
+                        <a href="{% url 'task_detail' task.id %}" class="btn btn-primary">Подробнее...</a>
+                        <a href="{% url 'task_update' task.id %}" class="btn btn-primary">Изменить</a>
+                        <a href="{% url 'task_delete' task.id %}" class="btn btn-primary">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
