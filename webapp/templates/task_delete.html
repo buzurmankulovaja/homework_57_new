@@ -9,7 +9,7 @@
     <p>Вы точно хотите удалить задачу "{{ task.summary }}"?</p>
     {% csrf_token %}
     <button type="submit" class="btn btn-danger">Да</button>
-    <a href="{% url 'tak_list' %}" class="btn btn-success ms-2">Нет</a>
+    <a href="{% url 'task_list' %}" class="btn btn-success ms-2">Нет</a>
     </form>
 
 {% endblock %}
